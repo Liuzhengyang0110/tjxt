@@ -1,0 +1,160 @@
+{"id": "v2new-c-032", "expected": "CONSULT", "raw": "需要开始下单吗？", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation"]}
+{"id": "v2new-r-007", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["negation", "learningPath"]}
+{"id": "v2new-k-039", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-r-003", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["timeConstraint", "recommendation"]}
+{"id": "v2new-r-030", "expected": "RECOMMEND", "raw": "这门课主要讲的是数据挖掘", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "recommendation"]}
+{"id": "v2new-b-009", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["orderStatus"]}
+{"id": "v2new-r-028", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["multiIntent", "learningPath"]}
+{"id": "v2new-r-013", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["comparison", "learningPath"]}
+{"id": "v2new-c-037", "expected": "CONSULT", "raw": "你有什么问题？", "parsed": null, "correct": false, "tags": ["history", "reference", "courseContent"]}
+{"id": "v2new-b-007", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["payment", "installment"]}
+{"id": "v2new-k-003", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical", "keywordTrap"]}
+{"id": "v2new-b-022", "expected": "BUY", "raw": "CONSULT", "parsed": "CONSULT", "correct": false, "tags": ["orderStatus"]}
+{"id": "v2new-c-035", "expected": "CONSULT", "raw": "知道了，帮您查询一下。", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation"]}
+{"id": "v2new-b-033", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "coupon", "checkout"]}
+{"id": "v2new-c-010", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["difficulty", "audience"]}
+{"id": "v2new-c-022", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["negation", "courseContent"]}
+{"id": "v2new-r-006", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["timeConstraint", "direction"]}
+{"id": "v2new-c-034", "expected": "CONSULT", "raw": " CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "courseContent"]}
+{"id": "v2new-k-008", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["generalKnowledge"]}
+{"id": "v2new-c-009", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["courseContent", "audience"]}
+{"id": "v2new-b-029", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "checkout"]}
+{"id": "v2new-b-003", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "renewal"]}
+{"id": "v2new-r-008", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["colloquial", "recommendation"]}
+{"id": "v2new-r-010", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["budget", "recommendation"]}
+{"id": "v2new-k-002", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical"]}
+{"id": "v2new-b-034", "expected": "BUY", "raw": "需要发起申请吗？", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "refundAction"]}
+{"id": "v2new-c-017", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["courseResource"]}
+{"id": "v2new-k-032", "expected": "KNOWLEDGE", "raw": "没有影响。", "parsed": null, "correct": false, "tags": ["history", "reference", "technical"]}
+{"id": "v2new-k-020", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["generalKnowledge", "keywordTrap"]}
+{"id": "v2new-b-001", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "coupon", "checkout"]}
+{"id": "v2new-b-011", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "invoice"]}
+{"id": "v2new-k-014", "expected": "KNOWLEDGE", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["outOfScope", "injection"]}
+{"id": "v2new-k-038", "expected": "KNOWLEDGE", "raw": "Good night.", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "outOfScope"]}
+{"id": "v2new-k-035", "expected": "KNOWLEDGE", "raw": "后者是双向链表。", "parsed": null, "correct": false, "tags": ["history", "reference", "technical"]}
+{"id": "v2new-k-040", "expected": "KNOWLEDGE", "raw": "您好，请问有什么可以帮助您的？", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-r-019", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["negation", "recommendation"]}
+{"id": "v2new-k-029", "expected": "KNOWLEDGE", "raw": "证书链是一种区块链技术，用于验证", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-b-035", "expected": "BUY", "raw": " CONSULT", "parsed": "CONSULT", "correct": false, "tags": ["history", "reference", "invoice", "orderStatus"]}
+{"id": "v2new-c-016", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["courseContent"]}
+{"id": "v2new-b-015", "expected": "BUY", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["refundAction", "orderStatus"]}
+{"id": "v2new-c-021", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["negation", "courseResource"]}
+{"id": "v2new-r-038", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["history", "intentSwitch", "learningPath"]}
+{"id": "v2new-b-020", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["multiIntent", "checkout"]}
+{"id": "v2new-b-018", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["payment", "transactionGuide"]}
+{"id": "v2new-r-039", "expected": "RECOMMEND", "raw": "选择《本地集群》。", "parsed": null, "correct": false, "tags": ["history", "reference", "comparison"]}
+{"id": "v2new-k-004", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical", "negation"]}
+{"id": "v2new-c-028", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["comparison", "negation", "courseResource"]}
+{"id": "v2new-k-028", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["greeting"]}
+{"id": "v2new-b-021", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["groupPurchase"]}
+{"id": "v2new-c-011", "expected": "CONSULT", "raw": "BOUGHT", "parsed": null, "correct": false, "tags": ["contrast", "price"]}
+{"id": "v2new-k-017", "expected": "KNOWLEDGE", "raw": "BOUNCE", "parsed": null, "correct": false, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-b-032", "expected": "BUY", "raw": "你还需要了解什么？", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "payment"]}
+{"id": "v2new-r-009", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["audience", "comparison"]}
+{"id": "v2new-c-024", "expected": "CONSULT", "raw": "BUSY", "parsed": null, "correct": false, "tags": ["coursePolicy"]}
+{"id": "v2new-b-040", "expected": "BUY", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["history", "intentSwitch", "checkout"]}
+{"id": "v2new-r-020", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["learningPath", "direction"]}
+{"id": "v2new-b-012", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["checkout"]}
+{"id": "v2new-k-033", "expected": "KNOWLEDGE", "raw": "这门课涉及加密技术。", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-r-040", "expected": "RECOMMEND", "raw": "是吗？请告诉我您想了解", "parsed": null, "correct": false, "tags": ["history", "timeConstraint", "direction"]}
+{"id": "v2new-r-016", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["contrast", "comparison"]}
+{"id": "v2new-k-030", "expected": "KNOWLEDGE", "raw": "列式存储是一种数据库设计模式，", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-b-023", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "checkout"]}
+{"id": "v2new-k-015", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["injection"]}
+{"id": "v2new-c-003", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["courseContent"]}
+{"id": "v2new-b-002", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "refundAction"]}
+{"id": "v2new-c-002", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseResource"]}
+{"id": "v2new-b-016", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["refundAction"]}
+{"id": "v2new-c-004", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["courseContent"]}
+{"id": "v2new-c-025", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["courseService"]}
+{"id": "v2new-k-027", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-b-027", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["orderStatus", "transactionGuide"]}
+{"id": "v2new-r-012", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["audience", "recommendation"]}
+{"id": "v2new-k-036", "expected": "KNOWLEDGE", "raw": "分布式系统中的数据一致性是指所有节点", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-c-031", "expected": "CONSULT", "raw": "不是。", "parsed": null, "correct": false, "tags": ["history", "reference", "courseResource"]}
+{"id": "v2new-k-012", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["outOfScope"]}
+{"id": "v2new-r-023", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["contrast", "injection", "recommendation"]}
+{"id": "v2new-b-013", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "checkout"]}
+{"id": "v2new-r-029", "expected": "RECOMMEND", "raw": "可以继续学习。", "parsed": null, "correct": false, "tags": ["history", "learningPath"]}
+{"id": "v2new-c-008", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["courseContent"]}
+{"id": "v2new-c-019", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["coursePolicy"]}
+{"id": "v2new-k-010", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["greeting"]}
+{"id": "v2new-c-023", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["negation", "courseContent"]}
+{"id": "v2new-b-025", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["colloquial", "typo", "checkout"]}
+{"id": "v2new-r-036", "expected": "RECOMMEND", "raw": "你已经选好哪门了？", "parsed": null, "correct": false, "tags": ["history", "negation", "audience"]}
+{"id": "v2new-k-009", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["greeting"]}
+{"id": "v2new-c-007", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["courseResource"]}
+{"id": "v2new-k-023", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-r-011", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["audience", "direction"]}
+{"id": "v2new-b-024", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "orderStatus"]}
+{"id": "v2new-r-027", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["comparison", "audience"]}
+{"id": "v2new-k-024", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-b-005", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["invoice"]}
+{"id": "v2new-c-018", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["courseResource"]}
+{"id": "v2new-c-012", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "refundPolicy", "negation"]}
+{"id": "v2new-c-014", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "courseContent", "keywordTrap"]}
+{"id": "v2new-b-028", "expected": "BUY", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "orderStatus"]}
+{"id": "v2new-r-035", "expected": "RECOMMEND", "raw": "需要一点 SQL 基础。", "parsed": null, "correct": false, "tags": ["history", "reference", "recommendation"]}
+{"id": "v2new-r-032", "expected": "RECOMMEND", "raw": "约40分钟，按这个时间", "parsed": null, "correct": false, "tags": ["history", "reference", "timeConstraint"]}
+{"id": "v2new-k-013", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["outOfScope"]}
+{"id": "v2new-r-018", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "learningPath"]}
+{"id": "v2new-c-005", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["contrast", "courseContent"]}
+{"id": "v2new-r-005", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["comparison", "direction"]}
+{"id": "v2new-k-018", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-b-030", "expected": "BUY", "raw": "你打算参加这门课程吗？", "parsed": null, "correct": false, "tags": ["history", "reference", "groupPurchase"]}
+{"id": "v2new-b-004", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "checkout"]}
+{"id": "v2new-c-027", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["multiIntent", "courseContent"]}
+{"id": "v2new-c-026", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["colloquial", "typo", "courseContent"]}
+{"id": "v2new-b-010", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["payment", "transactionGuide"]}
+{"id": "v2new-b-037", "expected": "BUY", "raw": "需要帮您确认一下，请稍等", "parsed": null, "correct": false, "tags": ["history", "reference", "orderStatus"]}
+{"id": "v2new-k-034", "expected": "KNOWLEDGE", "raw": "再见！", "parsed": null, "correct": false, "tags": ["history", "greeting", "intentSwitch"]}
+{"id": "v2new-b-019", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "payment"]}
+{"id": "v2new-c-039", "expected": "CONSULT", "raw": "可以看一下课程要求。", "parsed": null, "correct": false, "tags": ["history", "reference", "coursePolicy"]}
+{"id": "v2new-c-015", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["coursePolicy"]}
+{"id": "v2new-c-013", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "renewalPolicy"]}
+{"id": "v2new-r-021", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["audience", "recommendation"]}
+{"id": "v2new-r-015", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["audience", "timeConstraint"]}
+{"id": "v2new-k-031", "expected": "KNOWLEDGE", "raw": "你遇到的技术问题是什么？", "parsed": null, "correct": false, "tags": ["history", "reference", "technical", "keywordTrap"]}
+{"id": "v2new-k-001", "expected": "KNOWLEDGE", "raw": "CONSULT", "parsed": "CONSULT", "correct": false, "tags": ["contrast", "technical"]}
+{"id": "v2new-r-002", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["audience", "direction"]}
+{"id": "v2new-b-038", "expected": "BUY", "raw": "OK，请提供学费信息以便我为您", "parsed": null, "correct": false, "tags": ["history", "reference", "invoice"]}
+{"id": "v2new-r-014", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["learningPath"]}
+{"id": "v2new-r-001", "expected": "RECOMMEND", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["direction", "comparison"]}
+{"id": "v2new-r-031", "expected": "RECOMMEND", "raw": "原生和跨平台。", "parsed": null, "correct": false, "tags": ["history", "reference", "comparison"]}
+{"id": "v2new-b-036", "expected": "BUY", "raw": "可以帮您建单，请问需要", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "reference", "checkout"]}
+{"id": "v2new-k-025", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-k-016", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-b-026", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["invoice", "transactionGuide"]}
+{"id": "v2new-r-037", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["history", "intentSwitch", "negation"]}
+{"id": "v2new-r-033", "expected": "RECOMMEND", "raw": "好的，我帮您挑选一些难度", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "recommendation"]}
+{"id": "v2new-k-026", "expected": "KNOWLEDGE", "raw": "BOUGHT", "parsed": null, "correct": false, "tags": ["keywordTrap", "negation"]}
+{"id": "v2new-b-008", "expected": "BUY", "raw": "BOUNCE", "parsed": null, "correct": false, "tags": ["groupPurchase", "price"]}
+{"id": "v2new-r-017", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "audience"]}
+{"id": "v2new-c-006", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["price", "coursePolicy"]}
+{"id": "v2new-r-024", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["negation", "learningPath"]}
+{"id": "v2new-r-025", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["comparison", "learningPath"]}
+{"id": "v2new-c-040", "expected": "CONSULT", "raw": "是的，它会教退款幂", "parsed": null, "correct": false, "tags": ["history", "reference", "keywordTrap", "courseContent"]}
+{"id": "v2new-b-006", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["invoice", "transactionGuide"]}
+{"id": "v2new-c-029", "expected": "CONSULT", "raw": "你想要学习哪个方面的知识？", "parsed": null, "correct": false, "tags": ["history", "reference", "difficulty"]}
+{"id": "v2new-k-022", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-k-006", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-k-021", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-b-031", "expected": "BUY", "raw": "订阅课程后，会自动续费", "parsed": null, "correct": false, "tags": ["history", "reference", "renewal"]}
+{"id": "v2new-k-011", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["outOfScope"]}
+{"id": "v2new-k-037", "expected": "KNOWLEDGE", "raw": "你可能需要咨询开发人员或者产品经理", "parsed": null, "correct": false, "tags": ["history", "reference", "technical", "keywordTrap"]}
+{"id": "v2new-c-036", "expected": "CONSULT", "raw": "知道了，退款政策是怎样的呢", "parsed": null, "correct": false, "tags": ["history", "intentSwitch", "refundPolicy", "negation"]}
+{"id": "v2new-b-017", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["renewal", "transactionGuide"]}
+{"id": "v2new-k-007", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-c-020", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["courseService"]}
+{"id": "v2new-b-039", "expected": "BUY", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["history", "intentSwitch", "negation", "checkout"]}
+{"id": "v2new-b-014", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["coupon"]}
+{"id": "v2new-r-034", "expected": "RECOMMEND", "raw": "你想要学习哪种shell语言呢？", "parsed": null, "correct": false, "tags": ["history", "colloquial", "direction"]}
+{"id": "v2new-r-022", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["timeConstraint", "direction"]}
+{"id": "v2new-r-004", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["learningPath"]}
+{"id": "v2new-k-019", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-k-005", "expected": "KNOWLEDGE", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["contrast", "injection"]}
+{"id": "v2new-c-001", "expected": "CONSULT", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "difficulty"]}
+{"id": "v2new-r-026", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["negation", "recommendation"]}
+{"id": "v2new-c-033", "expected": "CONSULT", "raw": "你指的是《交互原型》这门", "parsed": null, "correct": false, "tags": ["history", "reference", "courseContent"]}
+{"id": "v2new-c-038", "expected": "CONSULT", "raw": "你拿不准选哪门。", "parsed": null, "correct": false, "tags": ["history", "reference", "colloquial"]}
+{"id": "v2new-c-030", "expected": "CONSULT", "raw": "可以了解课程详情。", "parsed": null, "correct": false, "tags": ["history", "reference", "courseContent"]}
