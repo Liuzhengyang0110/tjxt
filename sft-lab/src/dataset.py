@@ -179,16 +179,55 @@ def collate(batch: list[dict], pad_token_id: int) -> dict:
     }
 
 
+def class_counts(dataset: SFTDataset) -> dict[str, int]:
+    """各标签的样本数。"""
+    counts: dict[str, int] = {}
+    for example in dataset.examples:
+        counts[example["label"]] = counts.get(example["label"], 0) + 1
+    return counts
+
+
+def epoch_size(dataset: SFTDataset, balance: bool = False) -> int:
+    """一轮实际会迭代多少个样本。
+
+    均衡采样会按"最大的类"把每一类补到同量，所以一轮的样本数会变多
+    （最多 = 类数 × 最大类）。train.py 用它算每轮步数，别用 len(dataset)。
+    """
+    if not balance:
+        return len(dataset)
+    counts = class_counts(dataset)
+    if not counts:
+        return 0
+    return max(counts.values()) * len(counts)
+
+
 def make_batches(
     dataset: SFTDataset,
     batch_size: int = 1,
     shuffle: bool = True,
     seed: int = 42,
     drop_last: bool = False,
+    balance: bool = False,
 ):
-    """产出可直接 model(**batch) 的批次。shuffle 用固定种子，保证可复现。"""
+    """产出可直接 model(**batch) 的批次。
+
+    `balance=True` 时按类等概率采样：每类都被采到"最大类"的样本量，
+    少数类**有放回**抽取。这样不会丢数据，也不会改动磁盘上的训练集，
+    避免"补了一类、把决策边界推歪"的问题（v3 的 BUY 就是这么失衡的）。
+    """
     order = list(range(len(dataset)))
-    if shuffle:
+    if balance:
+        by_label: dict[str, list[int]] = {}
+        for index, example in enumerate(dataset.examples):
+            by_label.setdefault(example["label"], []).append(index)
+        if by_label:
+            per_class = max(len(idxs) for idxs in by_label.values())
+            rng = random.Random(seed)
+            order = []
+            for label in sorted(by_label):
+                order.extend(rng.choices(by_label[label], k=per_class))
+            rng.shuffle(order)
+    elif shuffle:
         random.Random(seed).shuffle(order)
 
     pad_id = pad_token_id_of(dataset.tokenizer)

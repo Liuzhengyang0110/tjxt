@@ -59,6 +59,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--log-every", type=int, default=1)
     parser.add_argument("--eval-every", type=int, default=0, help=">0 时每 N 步在验证集上评一次")
     parser.add_argument("--save-every", type=int, default=0, help=">0 时每 N 步存一次 checkpoint")
+    parser.add_argument("--balance-classes", action="store_true",
+                        help="按类等概率采样（少数类有放回）。用于避免补数据导致类别占比失衡")
     return parser.parse_args()
 
 
@@ -158,6 +160,7 @@ def main() -> int:
     val_ds = dataset.SFTDataset(args.val, tokenizer, max_seq_len=args.max_seq_len) if args.val else None
 
     print(f"训练集 {len(train_ds)} 条  {train_ds.summary()}")
+    print(f"类别分布 {dict(sorted(dataset.class_counts(train_ds).items()))}  均衡采样={args.balance_classes}")
     if val_ds is not None:
         print(f"验证集 {len(val_ds)} 条  {val_ds.summary()}")
     if len(train_ds) == 0:
@@ -178,7 +181,7 @@ def main() -> int:
 
     # 用整除而不是向上取整：末尾不足一个累积窗口的微批不产生优化步。
     # 上一版向上取整，报"计划 123 步"而实际只跑 120 步，学习率调度的分母也跟着偏大。
-    steps_per_epoch = max(1, len(train_ds) // (args.batch_size * args.grad_accum))
+    steps_per_epoch = max(1, dataset.epoch_size(train_ds, args.balance_classes) // (args.batch_size * args.grad_accum))
     total_steps = max(1, int(steps_per_epoch * args.epochs))
     if args.max_steps > 0:
         total_steps = min(total_steps, args.max_steps)
@@ -205,7 +208,7 @@ def main() -> int:
     tokens_seen = 0
 
     for epoch in range(1, math.ceil(args.epochs) + 1):
-        for batch in dataset.make_batches(train_ds, batch_size=args.batch_size, shuffle=True, seed=args.seed + epoch):
+        for batch in dataset.make_batches(train_ds, batch_size=args.batch_size, shuffle=True, seed=args.seed + epoch, balance=args.balance_classes):
             if step >= total_steps:
                 break
 

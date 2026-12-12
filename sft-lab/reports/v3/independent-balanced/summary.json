@@ -1,0 +1,96 @@
+{
+  "model": "E:\\learning\\github\\tjxt\\sft-lab\\models\\Qwen2.5-0.5B-Instruct",
+  "adapter": "runs\\v3-balanced-lora-r8\\adapter",
+  "data": "data\\eval\\independent-v1.jsonl",
+  "template_version": "route-v2",
+  "labels": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "max_new_tokens": 8,
+  "batch_size": 8,
+  "requests": 60,
+  "correct": 57,
+  "accuracy": 0.95,
+  "accuracy_ci95": [
+    0.863,
+    0.9829
+  ],
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "macro_f1": 0.9498922413793104,
+  "macro_f1_classes": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "per_class": {
+    "RECOMMEND": {
+      "support": 15,
+      "predicted": 14,
+      "tp": 14,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104,
+      "recall_ci95": [
+        0.7018,
+        0.9881
+      ]
+    },
+    "CONSULT": {
+      "support": 15,
+      "predicted": 17,
+      "tp": 15,
+      "precision": 0.8823529411764706,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "recall_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "BUY": {
+      "support": 15,
+      "predicted": 15,
+      "tp": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "recall_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "KNOWLEDGE": {
+      "support": 15,
+      "predicted": 14,
+      "tp": 13,
+      "precision": 0.9285714285714286,
+      "recall": 0.8666666666666667,
+      "f1": 0.896551724137931,
+      "recall_ci95": [
+        0.6212,
+        0.9626
+      ]
+    }
+  },
+  "confusion": {
+    "RECOMMEND": {
+      "RECOMMEND": 14,
+      "KNOWLEDGE": 1
+    },
+    "CONSULT": {
+      "CONSULT": 15
+    },
+    "BUY": {
+      "BUY": 15
+    },
+    "KNOWLEDGE": {
+      "KNOWLEDGE": 13,
+      "CONSULT": 2
+    }
+  }
+}
