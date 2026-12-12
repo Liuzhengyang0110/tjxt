@@ -2,9 +2,10 @@
 
 查找顺序（命中即用）：
   1. 环境变量 `ROUTE_MODEL_DIR`：可以是模型目录本身，也可以是它的父目录；
-  2. `<repo>/models/<NAME>`：把模型放在仓库旁（权重已被 .gitignore 排除）；
-  3. `<repo>/../models/<NAME>`；
-  4. 迁移前的历史位置（仅当它仍存在时生效，方便本机过渡）。
+  2. `<repo>/models/<NAME>`：仓库内自带（权重已被 .gitignore 排除，不进版本库）；
+  3. `<repo>/../models/<NAME>`：模型放在仓库旁边的上级目录。
+
+查找顺序里不存在任何机器相关的绝对路径——换机器只需 `ROUTE_MODEL_DIR` 或把模型放到位。
 
 找不到就抛 SystemExit 并给出可操作的提示——而不是让 transformers 抛一长串堆栈，
 或者更糟：静默去 HuggingFace 下载一个同名模型。
@@ -17,9 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_NAME = "Qwen2.5-0.5B-Instruct"
 ENV_KEY = "ROUTE_MODEL_DIR"
-
-# 历史位置：迁移到 tjxt 仓库之前模型待的地方，保留只为本机过渡
-LEGACY_MODEL_ROOT = Path("E:/learning/DeepLearning/LoRA/models")
 
 
 def _looks_like_model(path: Path) -> bool:
@@ -39,7 +37,6 @@ def candidates() -> list[Path]:
     found.extend([
         ROOT / "models" / MODEL_NAME,
         ROOT.parent / "models" / MODEL_NAME,
-        LEGACY_MODEL_ROOT / MODEL_NAME,
     ])
     return found
 
