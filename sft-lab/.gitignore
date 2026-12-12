@@ -22,6 +22,7 @@ runs/smoke-splits/
 
 # 其他大件
 wheels/
+models/
 *.safetensors
 *.bin
 *.gguf

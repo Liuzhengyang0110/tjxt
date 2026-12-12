@@ -1,0 +1,9 @@
+# 统一换行符：Windows 上的脚本/编辑器容易写成 CRLF，会导致整文件级 diff
+* text=auto eol=lf
+
+# 二进制，别做文本归一化
+*.safetensors binary
+*.bin binary
+*.gguf binary
+*.png binary
+*.jpg binary

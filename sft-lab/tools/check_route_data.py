@@ -18,6 +18,13 @@ import json
 import statistics
 import sys
 from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from src import paths  # noqa: E402
 
 LABELS = ["RECOMMEND", "CONSULT", "BUY", "KNOWLEDGE", "ABSTAIN"]
 
@@ -32,7 +39,7 @@ FIELD_ALIASES = {
 # 与标签无关、但决定「切片报告」的辅助字段（计划文档里明确要求按切片看指标）
 SLICE_FIELDS = ["ambiguous", "multiIntent"]
 
-MODEL = r"E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录在 main() 里由 src.paths 解析
 
 
 def load(path: str):
@@ -189,7 +196,7 @@ def main():
     try:
         from transformers import AutoTokenizer
 
-        tok = AutoTokenizer.from_pretrained(MODEL)
+        tok = AutoTokenizer.from_pretrained(str(paths.model_dir()))
         encode = lambda text: len(tok(text, add_special_tokens=False)["input_ids"])
         source = "Qwen 分词器实测"
     except Exception as error:  # noqa: BLE001 - 缺模型时退化为粗估，不该让审计失败

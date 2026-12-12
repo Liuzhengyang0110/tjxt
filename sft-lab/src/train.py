@@ -31,16 +31,17 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import dataset, schema  # noqa: E402
+from src import dataset, paths, schema  # noqa: E402
 
-DEFAULT_MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录由 src/paths.py 解析（ROUTE_MODEL_DIR 或仓库内 models/），不再写死绝对路径
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--train", required=True, help="训练集 jsonl")
     parser.add_argument("--val", default=None, help="验证集 jsonl（不给就不做验证）")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", default=None,
+                        help="模型目录；默认由 ROUTE_MODEL_DIR 或 models/ 解析")
     parser.add_argument("--out", default=None, help="输出目录，默认 runs/<时间戳>")
     parser.add_argument("--max-seq-len", type=int, default=256)
     parser.add_argument("--epochs", type=float, default=3.0)
@@ -140,6 +141,8 @@ def evaluate(model, val_ds: dataset.SFTDataset, device: torch.device, batch_size
 
 def main() -> int:
     args = parse_args()
+    if not args.model:
+        args.model = str(paths.model_dir())
     set_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

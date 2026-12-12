@@ -144,16 +144,22 @@ v2 重标了 8 条并新增判据顺序，同一批样本上的变化：
 ```powershell
 .\.venv\Scripts\Activate.ps1
 
-# 数据：v2 是当前口径（v1 保留用于复现历史数字）
-python tools\check_route_data.py data\raw\route-eval-v2.jsonl        # 数据审计（413 行 / 104 独立问法）
-python src\make_splits.py --force                                    # v2 切分 + manifest（holdout 组号不变）
-python src\train.py --train data\splits\train.jsonl --val data\splits\val.jsonl --epochs 3 --lora-r 8 --lr 2e-4 --max-seq-len 256 --eval-every 20 --out runs\v2-lora-r8
-python src\evaluate.py --data data\splits\holdout.jsonl --out reports\v2\base-holdout
-python src\evaluate.py --data data\splits\holdout.jsonl --adapter runs\v2-lora-r8\adapter --out reports\v2\lora-r8
-python src\evaluate.py --compare reports\v2\base-holdout\predictions.jsonl reports\v2\lora-r8\predictions.jsonl
+# 模型目录：脚本不写死绝对路径，按下面顺序解析（src/paths.py）
+#   1. 环境变量 ROUTE_MODEL_DIR（模型目录，或包含模型目录的父目录）
+#   2. <repo>/models/Qwen2.5-0.5B-Instruct
+#   3. <repo>/../models/Qwen2.5-0.5B-Instruct
+# 也可以在 train / evaluate 上显式传 --model <目录>
+#   $env:ROUTE_MODEL_DIR = "E:\path\to\models"
+
+# 数据：v3 是当前版本（v2 保留用于复现上一轮数字）
+python tools\check_route_data.py data\raw\route-eval-v3.jsonl        # 审计（565 行 / 141 组）
+python src\make_splits.py --raw data\raw\route-eval-v3.jsonl --freeze-from data\splits-v2\manifest.json --force
+python src\train.py --train data\splits\train.jsonl --val data\splits\val.jsonl --max-steps 120 --lora-r 8 --lr 2e-4 --max-seq-len 256 --eval-every 20 --out runs\v3-lora-r8
+python src\evaluate.py --data data\splits\holdout.jsonl --out reports\v3\base-holdout
+python src\evaluate.py --data data\splits\holdout.jsonl --adapter runs\v3-lora-r8\adapter --out reports\v3\lora-holdout
+python src\evaluate.py --compare reports\v3\base-holdout\predictions.jsonl reports\v3\lora-holdout\predictions.jsonl
 
 # v1 的历史产物已归档在 reports-v1/，不要与新结果混引
-```
 ```
 
 ## 6. 结论

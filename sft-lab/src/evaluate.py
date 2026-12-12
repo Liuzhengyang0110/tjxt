@@ -31,9 +31,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src import dataset, schema  # noqa: E402
+from src import dataset, paths, schema  # noqa: E402
 
-DEFAULT_MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录由 src/paths.py 解析（ROUTE_MODEL_DIR 或仓库内 models/），不再写死绝对路径
 
 
 def wilson(successes: int, total: int, z: float = 1.96) -> tuple[float, float]:
@@ -51,7 +51,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", help="评测集 jsonl（通常是 holdout）")
     parser.add_argument("--adapter", default=None, help="adapter 目录；不给就是 prompt-only 基线")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", default=None,
+                        help="模型目录；默认由 ROUTE_MODEL_DIR 或 models/ 解析")
     parser.add_argument("--out", help="输出目录")
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--max-new-tokens", type=int, default=8)
@@ -249,6 +250,9 @@ def main() -> int:
 
     if args.compare:
         return compare(Path(args.compare[0]), Path(args.compare[1]))
+
+    if not args.model:
+        args.model = str(paths.model_dir())
 
     if not args.data or not args.out:
         print("评测需要 --data 与 --out；或用 --compare 比较两份预测。")

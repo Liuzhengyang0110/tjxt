@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src import dataset, schema  # noqa: E402
+from src import dataset, paths, schema  # noqa: E402
 
-MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录在 main() 里由 src.paths 解析
 OTHER_SETS = {
     "train": ROOT / "data/splits/train.jsonl",
     "val": ROOT / "data/splits/val.jsonl",
@@ -80,7 +80,7 @@ def main() -> int:
     try:
         from transformers import AutoTokenizer
 
-        tokenizer = AutoTokenizer.from_pretrained(MODEL)
+        tokenizer = AutoTokenizer.from_pretrained(str(paths.model_dir()))
         lengths = []
         for row in rows:
             ids = tokenizer.apply_chat_template(schema.build_messages(row), tokenize=True, add_generation_prompt=False)

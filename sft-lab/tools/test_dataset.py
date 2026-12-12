@@ -14,10 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src import dataset, schema  # noqa: E402
+from src import dataset, paths, schema  # noqa: E402
 
 DATA = ROOT / "data" / "raw" / "route-eval-v3.jsonl"
-MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录在 main() 里由 src.paths 解析
 
 passed: list[str] = []
 failed: list[str] = []
@@ -35,7 +35,7 @@ def check(name: str, condition: bool, detail: str = "") -> None:
 def main() -> int:
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(str(paths.model_dir()))
 
     print("[1] 加载与体检")
     records = dataset.load_records(DATA)
@@ -69,7 +69,7 @@ def main() -> int:
 
     print("\n[4] padding 与 batch")
     batches = list(dataset.make_batches(ds, batch_size=8, shuffle=True, seed=42))
-    check("批数正确（413/8 向上取整 = 52）", len(batches) == 52, f"实际 {len(batches)}")
+    check("批数正确（565/8 向上取整 = 71）", len(batches) == 71, f"实际 {len(batches)}")
     first = batches[0]
     check("三件张量形状一致", first["input_ids"].shape == first["labels"].shape == first["attention_mask"].shape,
           f"{tuple(first['input_ids'].shape)} / {tuple(first['labels'].shape)} / {tuple(first['attention_mask'].shape)}")

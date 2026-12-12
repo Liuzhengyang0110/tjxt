@@ -12,10 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src import schema  # noqa: E402
+from src import paths, schema  # noqa: E402
 
 DATA = ROOT / "data" / "raw" / "route-eval-v1.jsonl"
-MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录在 main() 里由 src.paths 解析
 
 
 def show(title: str) -> None:
@@ -76,7 +76,7 @@ def main() -> int:
     show("⑦ 交接给 dataset.py：messages + target 如何变成张量")
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(str(paths.model_dir()))
     prompt_ids = tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True)
     full_ids = tok.apply_chat_template(
         messages + [{"role": "assistant", "content": schema.target_text(single)}],

@@ -21,9 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src import schema  # noqa: E402
+from src import paths, schema  # noqa: E402
 
-MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+# 模型目录在 main() 里由 src.paths 解析
 LABELS = schema.LABELS
 SYSTEM_PROMPT = schema.SYSTEM_PROMPT
 
@@ -36,7 +36,7 @@ def main() -> int:
 
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(str(paths.model_dir()))
     rows = [json.loads(line) for line in open(args.path, encoding="utf-8") if line.strip()][: args.limit]
 
     print(f"system prompt 本身：{len(tok(SYSTEM_PROMPT, add_special_tokens=False)['input_ids'])} token\n")

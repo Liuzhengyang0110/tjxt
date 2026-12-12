@@ -4,7 +4,12 @@
 import torch
 from transformers import AutoConfig, AutoModelForCausalLM
 
-BASE = r"E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src import paths  # noqa: E402
+
+BASE = str(paths.model_dir())
 cfg = AutoConfig.from_pretrained(BASE)
 
 print("config: hidden=%d layers=%d heads=%d kv=%d inter=%d vocab=%d tie=%s"
