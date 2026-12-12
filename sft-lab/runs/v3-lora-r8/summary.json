@@ -1,0 +1,20 @@
+{
+  "step": 120,
+  "tokens": 200032,
+  "train_sec": 25.2,
+  "elapsed_sec": 236.0,
+  "tokens_per_sec": 7932.7,
+  "peak_train_gib": 2.08,
+  "final": {
+    "val_loss": 0.0012333837449760823,
+    "answer_exact_match": 1.0,
+    "samples": 32
+  },
+  "peak_all_gib": 2.08,
+  "best": {
+    "val_loss": 0.0010917436528769839,
+    "answer_exact_match": 1.0,
+    "samples": 32,
+    "step": 100
+  }
+}

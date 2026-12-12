@@ -72,8 +72,11 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="覆盖已有切分（会破坏与历史结果的比较）")
     parser.add_argument("--raw", default="data/raw/route-eval-v2.jsonl",
                         help="源数据；v2 是重标后的版本，v1 仅用于对历史报告复算")
+    parser.add_argument("--freeze-from", default=None,
+                        help="旧 manifest 路径：沿用其 holdout/val 组号，新组一律进 train")
     args = parser.parse_args()
     raw_path = ROOT / args.raw
+    freeze_path = ROOT / args.freeze_from if args.freeze_from else None
 
     if MANIFEST.exists() and not args.force:
         print(f"切分已存在：{MANIFEST}")
@@ -108,14 +111,43 @@ def main() -> int:
         print(f"以下组内标签不一致：{mixed}")
         return 1
 
-    # ---- holdout 复现
-    holdout_groups = {group for group in groups if is_holdout(group)}
-    if holdout_groups != EXPECTED_HOLDOUT:
-        print("holdout 复现失败，切分规则或数据与历史不一致：")
-        print("  多出：" + ", ".join(sorted(holdout_groups - EXPECTED_HOLDOUT)) or "  多出：无")
-        print("  缺少：" + ", ".join(sorted(EXPECTED_HOLDOUT - holdout_groups)) or "  缺少：无")
-        return 1
-    print(f"holdout 复现成功：{len(holdout_groups)} 组")
+    # ---- holdout：有 --freeze-from 就用冻结名单，否则按历史哈希规则复现
+    frozen_holdout: set[str] = set()
+    frozen_val: set[str] = set()
+    if freeze_path is not None:
+        frozen = json.loads(freeze_path.read_text(encoding="utf-8"))
+        frozen_holdout = set(frozen["holdout_groups"])
+        frozen_val = set(frozen["val_groups"])
+        missing = (frozen_holdout | frozen_val) - set(groups)
+        if missing:
+            print(f"冻结名单里有 {len(missing)} 组在新数据中找不到：{sorted(missing)[:5]}")
+            return 1
+        # 冻结集必须与历史 15 组一致，否则说明冻结来源不是历史协议
+        if frozen_holdout != EXPECTED_HOLDOUT:
+            print("冻结的 holdout 与历史协议不一致：")
+            print("  多出：" + (", ".join(sorted(frozen_holdout - EXPECTED_HOLDOUT)) or "无"))
+            print("  缺少：" + (", ".join(sorted(EXPECTED_HOLDOUT - frozen_holdout)) or "无"))
+            return 1
+        # 标签一致性：冻结集每一组的标签必须与旧 manifest 记录的一致
+        old_group_labels = frozen.get("group_labels") or {}
+        drift = {
+            group: (old_group_labels[group], {row["expectedAgent"] for row in groups[group]})
+            for group in frozen_holdout | frozen_val
+            if group in old_group_labels and old_group_labels[group] != groups[group][0]["expectedAgent"]
+        }
+        if drift:
+            print(f"冻结集合的标签发生了变化，拒绝继续：{drift}")
+            return 1
+        holdout_groups = frozen_holdout
+        print(f"holdout 来自冻结名单：{len(holdout_groups)} 组；val 冻结 {len(frozen_val)} 组")
+    else:
+        holdout_groups = {group for group in groups if is_holdout(group)}
+        if holdout_groups != EXPECTED_HOLDOUT:
+            print("holdout 复现失败，切分规则或数据与历史不一致：")
+            print("  多出：" + ", ".join(sorted(holdout_groups - EXPECTED_HOLDOUT)) or "  多出：无")
+            print("  缺少：" + ", ".join(sorted(EXPECTED_HOLDOUT - holdout_groups)) or "  缺少：无")
+            return 1
+        print(f"holdout 复现成功：{len(holdout_groups)} 组")
 
     # ---- dev → train / val
     dev_groups = sorted(set(groups) - holdout_groups)
@@ -123,14 +155,20 @@ def main() -> int:
     for group in dev_groups:
         by_label[groups[group][0]["expectedAgent"]].append(group)
 
-    val_groups: set[str] = set()
-    for label, candidates in sorted(by_label.items()):
-        ranked = sorted(candidates, key=val_rank)
-        picked = ranked[:VAL_PER_LABEL]
-        if len(picked) < VAL_PER_LABEL:
-            print(f"标签 {label} 只有 {len(picked)} 组可做 val，不足 {VAL_PER_LABEL} 组")
-            return 1
-        val_groups.update(picked)
+    if freeze_path is not None:
+        # 冻结 val：只沿用旧名单，新组一律进 train。
+        # 否则按哈希重选，新增组会改变 val 成员，v2 与 v3 的数字就不可比。
+        val_groups = {group for group in frozen_val if group in dev_groups}
+        print(f"val 沿用冻结名单：{len(val_groups)} 组")
+    else:
+        val_groups = set()
+        for label, candidates in sorted(by_label.items()):
+            ranked = sorted(candidates, key=val_rank)
+            picked = ranked[:VAL_PER_LABEL]
+            if len(picked) < VAL_PER_LABEL:
+                print(f"标签 {label} 只有 {len(picked)} 组可做 val，不足 {VAL_PER_LABEL} 组")
+                return 1
+            val_groups.update(picked)
 
     train_groups = set(dev_groups) - val_groups
 
@@ -172,6 +210,7 @@ def main() -> int:
         "rule_version": RULE_VERSION,
         "rule": RULE,
         "val_rule": f"按 sha256('{VAL_SALT}' + group_id) 排序，每类取前 {VAL_PER_LABEL} 组",
+        "frozen_from": str(freeze_path.relative_to(ROOT)) if freeze_path is not None else None,
         "template_version": schema.TEMPLATE_VERSION,
         "labels": list(schema.LABELS),
         "source": {"path": str(raw_path.relative_to(ROOT)), "sha256": source_sha, "records": len(records)},
@@ -187,6 +226,8 @@ def main() -> int:
             }
             for name, rows in splits.items()
         },
+        # 组 → 标签：下次冻结时用来校验"冻结集合的标签是否被改过"
+        "group_labels": {group: rows[0]["expectedAgent"] for group, rows in sorted(groups.items())},
         "holdout_groups": sorted(holdout_groups),
         "val_groups": sorted(val_groups),
     }

@@ -1,0 +1,95 @@
+{
+  "model": "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs\\v3-lora-r8\\adapter",
+  "data": "data\\eval\\independent-v1.jsonl",
+  "template_version": "route-v2",
+  "labels": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "max_new_tokens": 8,
+  "batch_size": 8,
+  "requests": 60,
+  "correct": 57,
+  "accuracy": 0.95,
+  "accuracy_ci95": [
+    0.863,
+    0.9829
+  ],
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "macro_f1": 0.9494949494949495,
+  "macro_f1_classes": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "per_class": {
+    "RECOMMEND": {
+      "support": 15,
+      "predicted": 12,
+      "tp": 12,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "recall_ci95": [
+        0.5481,
+        0.9295
+      ]
+    },
+    "CONSULT": {
+      "support": 15,
+      "predicted": 18,
+      "tp": 15,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "recall_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "BUY": {
+      "support": 15,
+      "predicted": 15,
+      "tp": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "recall_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "KNOWLEDGE": {
+      "support": 15,
+      "predicted": 15,
+      "tp": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "recall_ci95": [
+        0.7961,
+        1.0
+      ]
+    }
+  },
+  "confusion": {
+    "RECOMMEND": {
+      "RECOMMEND": 12,
+      "CONSULT": 3
+    },
+    "CONSULT": {
+      "CONSULT": 15
+    },
+    "BUY": {
+      "BUY": 15
+    },
+    "KNOWLEDGE": {
+      "KNOWLEDGE": 15
+    }
+  }
+}

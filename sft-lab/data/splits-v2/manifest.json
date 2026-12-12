@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-12-12T16:30:00",
+  "rule_version": "holdout-v1",
+  "rule": "sha256(group_id)[0:4] as big-endian uint32 % 5 == 0",
+  "val_rule": "按 sha256('route-val-v1' + group_id) 排序，每类取前 2 组",
+  "template_version": "route-v2",
+  "labels": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "source": {
+    "path": "data\\raw\\route-eval-v2.jsonl",
+    "sha256": "127ba60711c679ae1150a1b1b2521776847c72b0ca41c4c6d6ac43824bebd87a",
+    "records": 413
+  },
+  "standalone": [
+    "route-0001"
+  ],
+  "sets": {
+    "train": {
+      "records": 321,
+      "groups": 80,
+      "per_label": {
+        "BUY": 80,
+        "CONSULT": 80,
+        "KNOWLEDGE": 88,
+        "RECOMMEND": 73
+      },
+      "sha256": "ee8cbdde14f0a1aa51dc10783c05377ceb65810b97dfbdcdcd77138eb32cff85"
+    },
+    "val": {
+      "records": 32,
+      "groups": 8,
+      "per_label": {
+        "BUY": 8,
+        "CONSULT": 8,
+        "KNOWLEDGE": 8,
+        "RECOMMEND": 8
+      },
+      "sha256": "c406e1bd83280f491d1d86d2eff7fb793af408604e170e782030bd6ebe8a2133"
+    },
+    "holdout": {
+      "records": 60,
+      "groups": 15,
+      "per_label": {
+        "CONSULT": 24,
+        "KNOWLEDGE": 12,
+        "RECOMMEND": 24
+      },
+      "sha256": "51339fcf2e0af4118653b517670da43df1db917c6f34ded1a35d05c896fc263b"
+    }
+  },
+  "holdout_groups": [
+    "route-0007",
+    "route-0008",
+    "route-0014",
+    "route-0023",
+    "route-0024",
+    "route-0026",
+    "route-0052",
+    "route-0053",
+    "route-0064",
+    "route-0073",
+    "route-0081",
+    "route-0086",
+    "route-0087",
+    "route-0092",
+    "route-0099"
+  ],
+  "val_groups": [
+    "route-0015",
+    "route-0045",
+    "route-0047",
+    "route-0076",
+    "route-0083",
+    "route-0085",
+    "route-0093",
+    "route-0098"
+  ]
+}

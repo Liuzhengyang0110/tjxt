@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from src import dataset, schema  # noqa: E402
 
-DATA = ROOT / "data" / "raw" / "route-eval-v2.jsonl"
+DATA = ROOT / "data" / "raw" / "route-eval-v3.jsonl"
 MODEL = "E:/learning/DeepLearning/LoRA/models/Qwen2.5-0.5B-Instruct"
 
 passed: list[str] = []
@@ -39,7 +39,7 @@ def main() -> int:
 
     print("[1] 加载与体检")
     records = dataset.load_records(DATA)
-    check("读到 413 条", len(records) == 413, f"实际 {len(records)}")
+    check("读到 565 条", len(records) == 565, f"实际 {len(records)}")
     problems = [p for record in records for p in schema.validate_record(record)]
     check("全部通过 schema 体检", not problems, "; ".join(problems[:3]))
 
@@ -47,7 +47,7 @@ def main() -> int:
     ds = dataset.SFTDataset(DATA, tok, max_seq_len=256)
     summary = ds.summary()
     print("     " + json.dumps(summary, ensure_ascii=False))
-    check("413 条全部可用（无丢弃）", len(ds) == 413, f"实际 {len(ds)}，丢弃 {ds.dropped[:3]}")
+    check("565 条全部可用（无丢弃）", len(ds) == 565, f"实际 {len(ds)}，丢弃 {ds.dropped[:3]}")
     check("无丢弃记录", not ds.dropped, str(ds.dropped[:3]))
     check("tokens_max ≤ max_seq_len", summary["tokens_max"] <= 256, f"实际 {summary['tokens_max']}")
 
