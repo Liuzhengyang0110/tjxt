@@ -1,0 +1,6 @@
+{"id": "s001", "scenario_id": "g-01", "history": [{"role": "user", "content": "你们有哪些数据分析的课"}, {"role": "assistant", "content": "我们有 Python 数据分析、SQL 实战、BI 可视化三门。"}], "question": "第二个具体讲什么", "label": "CONSULT"}
+{"id": "s002", "scenario_id": "g-01", "history": [{"role": "user", "content": "你们有哪些数据分析的课"}, {"role": "assistant", "content": "我们有 Python 数据分析、SQL 实战、BI 可视化三门。"}], "question": "那 SQL 那门多少课时", "label": "CONSULT"}
+{"id": "s003", "scenario_id": "g-02", "history": [], "question": "我是做前端的，想转算法，有什么推荐", "label": "RECOMMEND"}
+{"id": "s004", "scenario_id": "g-03", "history": [], "question": "这个课能开发票吗", "label": "BUY"}
+{"id": "s005", "scenario_id": "g-04", "history": [], "question": "python 的生成器怎么用", "label": "KNOWLEDGE"}
+{"id": "s006", "scenario_id": "g-05", "history": [], "question": "嗯", "label": "KNOWLEDGE"}

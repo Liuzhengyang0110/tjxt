@@ -1,0 +1,87 @@
+{
+  "source": "data/raw/route-eval-v1.jsonl",
+  "target": "data/raw/route-eval-v2.jsonl",
+  "rules": {
+    "B1": "学习路线/该学什么（未锁定具体课程）→ RECOMMEND",
+    "B2": "发票/开票（交易域）→ BUY"
+  },
+  "changed_records": 8,
+  "counts_before": {
+    "BUY": 84,
+    "CONSULT": 116,
+    "KNOWLEDGE": 112,
+    "RECOMMEND": 101
+  },
+  "counts_after": {
+    "BUY": 88,
+    "CONSULT": 112,
+    "KNOWLEDGE": 108,
+    "RECOMMEND": 105
+  },
+  "changes": [
+    {
+      "id": "route-0025-a",
+      "question": "报名后能不能开发票？",
+      "from": "CONSULT",
+      "to": "BUY",
+      "rule": "B2",
+      "reason": "发票/开票（交易域）→ BUY"
+    },
+    {
+      "id": "route-0025-b",
+      "question": "你好，报名后能不能开发票？",
+      "from": "CONSULT",
+      "to": "BUY",
+      "rule": "B2",
+      "reason": "发票/开票（交易域）→ BUY"
+    },
+    {
+      "id": "route-0025-c",
+      "question": "我想问一下，报名后能不能开发票？",
+      "from": "CONSULT",
+      "to": "BUY",
+      "rule": "B2",
+      "reason": "发票/开票（交易域）→ BUY"
+    },
+    {
+      "id": "route-0025-d",
+      "question": "麻烦帮我看看，报名后能不能开发票？。",
+      "from": "CONSULT",
+      "to": "BUY",
+      "rule": "B2",
+      "reason": "发票/开票（交易域）→ BUY"
+    },
+    {
+      "id": "route-0051-a",
+      "question": "学习 Java 后端的一般路线是什么？",
+      "from": "KNOWLEDGE",
+      "to": "RECOMMEND",
+      "rule": "B1",
+      "reason": "学习路线/该学什么（未锁定具体课程）→ RECOMMEND"
+    },
+    {
+      "id": "route-0051-b",
+      "question": "你好，学习 Java 后端的一般路线是什么？",
+      "from": "KNOWLEDGE",
+      "to": "RECOMMEND",
+      "rule": "B1",
+      "reason": "学习路线/该学什么（未锁定具体课程）→ RECOMMEND"
+    },
+    {
+      "id": "route-0051-c",
+      "question": "我想问一下，学习 Java 后端的一般路线是什么？",
+      "from": "KNOWLEDGE",
+      "to": "RECOMMEND",
+      "rule": "B1",
+      "reason": "学习路线/该学什么（未锁定具体课程）→ RECOMMEND"
+    },
+    {
+      "id": "route-0051-d",
+      "question": "麻烦帮我看看，学习 Java 后端的一般路线是什么？。",
+      "from": "KNOWLEDGE",
+      "to": "RECOMMEND",
+      "rule": "B1",
+      "reason": "学习路线/该学什么（未锁定具体课程）→ RECOMMEND"
+    }
+  ]
+}
