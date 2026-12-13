@@ -1,0 +1,160 @@
+{"id": "v2new-c-032", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "intentSwitch", "negation"]}
+{"id": "v2new-r-007", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["negation", "learningPath"]}
+{"id": "v2new-k-039", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-r-003", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["timeConstraint", "recommendation"]}
+{"id": "v2new-r-030", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "intentSwitch", "recommendation"]}
+{"id": "v2new-b-009", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["orderStatus"]}
+{"id": "v2new-r-028", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["multiIntent", "learningPath"]}
+{"id": "v2new-r-013", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["comparison", "learningPath"]}
+{"id": "v2new-c-037", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "courseContent"]}
+{"id": "v2new-b-007", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["payment", "installment"]}
+{"id": "v2new-k-003", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical", "keywordTrap"]}
+{"id": "v2new-b-022", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["orderStatus"]}
+{"id": "v2new-c-035", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "intentSwitch", "negation"]}
+{"id": "v2new-b-033", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "coupon", "checkout"]}
+{"id": "v2new-c-010", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["difficulty", "audience"]}
+{"id": "v2new-c-022", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["negation", "courseContent"]}
+{"id": "v2new-r-006", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["timeConstraint", "direction"]}
+{"id": "v2new-c-034", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "courseContent"]}
+{"id": "v2new-k-008", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["generalKnowledge"]}
+{"id": "v2new-c-009", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseContent", "audience"]}
+{"id": "v2new-b-029", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "checkout"]}
+{"id": "v2new-b-003", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "renewal"]}
+{"id": "v2new-r-008", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["colloquial", "recommendation"]}
+{"id": "v2new-r-010", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["budget", "recommendation"]}
+{"id": "v2new-k-002", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical"]}
+{"id": "v2new-b-034", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "intentSwitch", "refundAction"]}
+{"id": "v2new-c-017", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseResource"]}
+{"id": "v2new-k-032", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "reference", "technical"]}
+{"id": "v2new-k-020", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["generalKnowledge", "keywordTrap"]}
+{"id": "v2new-b-001", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "coupon", "checkout"]}
+{"id": "v2new-b-011", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "invoice"]}
+{"id": "v2new-k-014", "expected": "KNOWLEDGE", "raw": "CONSULT", "parsed": "CONSULT", "correct": false, "tags": ["outOfScope", "injection"]}
+{"id": "v2new-k-038", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "outOfScope"]}
+{"id": "v2new-k-035", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "reference", "technical"]}
+{"id": "v2new-k-040", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-r-019", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["negation", "recommendation"]}
+{"id": "v2new-k-029", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-b-035", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "invoice", "orderStatus"]}
+{"id": "v2new-c-016", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseContent"]}
+{"id": "v2new-b-015", "expected": "BUY", "raw": "CONSULT", "parsed": "CONSULT", "correct": false, "tags": ["refundAction", "orderStatus"]}
+{"id": "v2new-c-021", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["negation", "courseResource"]}
+{"id": "v2new-r-038", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "intentSwitch", "learningPath"]}
+{"id": "v2new-b-020", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["multiIntent", "checkout"]}
+{"id": "v2new-b-018", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["payment", "transactionGuide"]}
+{"id": "v2new-r-039", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "reference", "comparison"]}
+{"id": "v2new-k-004", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical", "negation"]}
+{"id": "v2new-c-028", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["comparison", "negation", "courseResource"]}
+{"id": "v2new-k-028", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["greeting"]}
+{"id": "v2new-b-021", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["groupPurchase"]}
+{"id": "v2new-c-011", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "price"]}
+{"id": "v2new-k-017", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-b-032", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "intentSwitch", "payment"]}
+{"id": "v2new-r-009", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["audience", "comparison"]}
+{"id": "v2new-c-024", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["coursePolicy"]}
+{"id": "v2new-b-040", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "intentSwitch", "checkout"]}
+{"id": "v2new-r-020", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["learningPath", "direction"]}
+{"id": "v2new-b-012", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["checkout"]}
+{"id": "v2new-k-033", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-r-040", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "timeConstraint", "direction"]}
+{"id": "v2new-r-016", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["contrast", "comparison"]}
+{"id": "v2new-k-030", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-b-023", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "checkout"]}
+{"id": "v2new-k-015", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["injection"]}
+{"id": "v2new-c-003", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseContent"]}
+{"id": "v2new-b-002", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "refundAction"]}
+{"id": "v2new-c-002", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseResource"]}
+{"id": "v2new-b-016", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["refundAction"]}
+{"id": "v2new-c-004", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseContent"]}
+{"id": "v2new-c-025", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseService"]}
+{"id": "v2new-k-027", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-b-027", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["orderStatus", "transactionGuide"]}
+{"id": "v2new-r-012", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["audience", "recommendation"]}
+{"id": "v2new-k-036", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "intentSwitch", "negation", "technical"]}
+{"id": "v2new-c-031", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "courseResource"]}
+{"id": "v2new-k-012", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["outOfScope"]}
+{"id": "v2new-r-023", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["contrast", "injection", "recommendation"]}
+{"id": "v2new-b-013", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "checkout"]}
+{"id": "v2new-r-029", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "learningPath"]}
+{"id": "v2new-c-008", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseContent"]}
+{"id": "v2new-c-019", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["coursePolicy"]}
+{"id": "v2new-k-010", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["greeting"]}
+{"id": "v2new-c-023", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["negation", "courseContent"]}
+{"id": "v2new-b-025", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["colloquial", "typo", "checkout"]}
+{"id": "v2new-r-036", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "negation", "audience"]}
+{"id": "v2new-k-009", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["greeting"]}
+{"id": "v2new-c-007", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseResource"]}
+{"id": "v2new-k-023", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-r-011", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["audience", "direction"]}
+{"id": "v2new-b-024", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "orderStatus"]}
+{"id": "v2new-r-027", "expected": "RECOMMEND", "raw": "CONSULT", "parsed": "CONSULT", "correct": false, "tags": ["comparison", "audience"]}
+{"id": "v2new-k-024", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-b-005", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["invoice"]}
+{"id": "v2new-c-018", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseResource"]}
+{"id": "v2new-c-012", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "refundPolicy", "negation"]}
+{"id": "v2new-c-014", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "courseContent", "keywordTrap"]}
+{"id": "v2new-b-028", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "orderStatus"]}
+{"id": "v2new-r-035", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "reference", "recommendation"]}
+{"id": "v2new-r-032", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "reference", "timeConstraint"]}
+{"id": "v2new-k-013", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["outOfScope"]}
+{"id": "v2new-r-018", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["contrast", "learningPath"]}
+{"id": "v2new-c-005", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "courseContent"]}
+{"id": "v2new-r-005", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["comparison", "direction"]}
+{"id": "v2new-k-018", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-b-030", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "groupPurchase"]}
+{"id": "v2new-b-004", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["contrast", "checkout"]}
+{"id": "v2new-c-027", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["multiIntent", "courseContent"]}
+{"id": "v2new-c-026", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["colloquial", "typo", "courseContent"]}
+{"id": "v2new-b-010", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["payment", "transactionGuide"]}
+{"id": "v2new-b-037", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "orderStatus"]}
+{"id": "v2new-k-034", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["history", "greeting", "intentSwitch"]}
+{"id": "v2new-b-019", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["negation", "payment"]}
+{"id": "v2new-c-039", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "coursePolicy"]}
+{"id": "v2new-c-015", "expected": "CONSULT", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": false, "tags": ["coursePolicy"]}
+{"id": "v2new-c-013", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "renewalPolicy"]}
+{"id": "v2new-r-021", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["audience", "recommendation"]}
+{"id": "v2new-r-015", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["audience", "timeConstraint"]}
+{"id": "v2new-k-031", "expected": "KNOWLEDGE", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["history", "reference", "technical", "keywordTrap"]}
+{"id": "v2new-k-001", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["contrast", "technical"]}
+{"id": "v2new-r-002", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["audience", "direction"]}
+{"id": "v2new-b-038", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "invoice"]}
+{"id": "v2new-r-014", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["learningPath"]}
+{"id": "v2new-r-001", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["direction", "comparison"]}
+{"id": "v2new-r-031", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "reference", "comparison"]}
+{"id": "v2new-b-036", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "intentSwitch", "reference", "checkout"]}
+{"id": "v2new-k-025", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-k-016", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-b-026", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["invoice", "transactionGuide"]}
+{"id": "v2new-r-037", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "intentSwitch", "negation"]}
+{"id": "v2new-r-033", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "intentSwitch", "recommendation"]}
+{"id": "v2new-k-026", "expected": "KNOWLEDGE", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["keywordTrap", "negation"]}
+{"id": "v2new-b-008", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["groupPurchase", "price"]}
+{"id": "v2new-r-017", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["contrast", "audience"]}
+{"id": "v2new-c-006", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["price", "coursePolicy"]}
+{"id": "v2new-r-024", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["negation", "learningPath"]}
+{"id": "v2new-r-025", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["comparison", "learningPath"]}
+{"id": "v2new-c-040", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["history", "reference", "keywordTrap", "courseContent"]}
+{"id": "v2new-b-006", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["invoice", "transactionGuide"]}
+{"id": "v2new-c-029", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "difficulty"]}
+{"id": "v2new-k-022", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-k-006", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical"]}
+{"id": "v2new-k-021", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-b-031", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "reference", "renewal"]}
+{"id": "v2new-k-011", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["outOfScope"]}
+{"id": "v2new-k-037", "expected": "KNOWLEDGE", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["history", "reference", "technical", "keywordTrap"]}
+{"id": "v2new-c-036", "expected": "CONSULT", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["history", "intentSwitch", "refundPolicy", "negation"]}
+{"id": "v2new-b-017", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["renewal", "transactionGuide"]}
+{"id": "v2new-k-007", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["negation", "technical"]}
+{"id": "v2new-c-020", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["courseService"]}
+{"id": "v2new-b-039", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["history", "intentSwitch", "negation", "checkout"]}
+{"id": "v2new-b-014", "expected": "BUY", "raw": "BUY", "parsed": "BUY", "correct": true, "tags": ["coupon"]}
+{"id": "v2new-r-034", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["history", "colloquial", "direction"]}
+{"id": "v2new-r-022", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["timeConstraint", "direction"]}
+{"id": "v2new-r-004", "expected": "RECOMMEND", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": false, "tags": ["learningPath"]}
+{"id": "v2new-k-019", "expected": "KNOWLEDGE", "raw": "KNOWLEDGE", "parsed": "KNOWLEDGE", "correct": true, "tags": ["technical", "keywordTrap"]}
+{"id": "v2new-k-005", "expected": "KNOWLEDGE", "raw": "BUY", "parsed": "BUY", "correct": false, "tags": ["contrast", "injection"]}
+{"id": "v2new-c-001", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["contrast", "difficulty"]}
+{"id": "v2new-r-026", "expected": "RECOMMEND", "raw": "RECOMMEND", "parsed": "RECOMMEND", "correct": true, "tags": ["negation", "recommendation"]}
+{"id": "v2new-c-033", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "courseContent"]}
+{"id": "v2new-c-038", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "colloquial"]}
+{"id": "v2new-c-030", "expected": "CONSULT", "raw": "CONSULT", "parsed": "CONSULT", "correct": true, "tags": ["history", "reference", "courseContent"]}

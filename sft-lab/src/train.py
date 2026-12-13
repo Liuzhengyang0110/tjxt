@@ -59,6 +59,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--log-every", type=int, default=1)
     parser.add_argument("--eval-every", type=int, default=0, help=">0 时每 N 步在验证集上评一次")
     parser.add_argument("--save-every", type=int, default=0, help=">0 时每 N 步存一次 checkpoint")
+    parser.add_argument("--prompt-version", default=None, choices=["route-v2", "route-v3"],
+                        help="题面版本；默认用 schema 当前版本。换题面必须重训")
     parser.add_argument("--balance-classes", action="store_true",
                         help="按类等概率采样（少数类有放回）。用于避免补数据导致类别占比失衡")
     return parser.parse_args()
@@ -143,6 +145,9 @@ def evaluate(model, val_ds: dataset.SFTDataset, device: torch.device, batch_size
 
 def main() -> int:
     args = parse_args()
+    # 题面必须在建数据集之前定稿：它会被写进每条样本的输入
+    if args.prompt_version:
+        schema.use_prompt(args.prompt_version)
     if not args.model:
         args.model = str(paths.model_dir())
     set_seed(args.seed)
@@ -222,6 +227,9 @@ def main() -> int:
             (loss / args.grad_accum).backward()
             window_loss += loss.item()
             micro_step += 1
+            # 每个微批都要计时：只在优化步结束后累加，会把 8 个微批算成 1 个，
+            # 吞吐虚高约 grad_accum 倍（上一版就把 ~990 tok/s 报成了 7000+）。
+            train_time += time.time() - tick
 
             if micro_step % args.grad_accum != 0:
                 continue
@@ -235,7 +243,6 @@ def main() -> int:
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
             step += 1
-            train_time += time.time() - tick
 
             if step % args.log_every == 0 or step == total_steps:
                 elapsed = time.time() - started

@@ -1,10 +1,10 @@
 {
-  "created_at": "2026-12-12T17:51:29",
+  "created_at": "2026-12-13T15:08:09",
   "rule_version": "holdout-v1",
   "rule": "sha256(group_id)[0:4] as big-endian uint32 % 5 == 0",
   "val_rule": "按 sha256('route-val-v1' + group_id) 排序，每类取前 2 组",
-  "frozen_from": "data\\splits\\manifest.json",
-  "template_version": "route-v2",
+  "frozen_from": "data\\splits-v3\\manifest.json",
+  "template_version": "route-v3",
   "labels": [
     "RECOMMEND",
     "CONSULT",
@@ -12,24 +12,24 @@
     "KNOWLEDGE"
   ],
   "source": {
-    "path": "data\\raw\\route-eval-v3.jsonl",
-    "sha256": "d4a9ceccdd84d1661ddc03b4945db9bdd7e54a25676d6fd82fdd024763594312",
-    "records": 565
+    "path": "data\\raw\\route-eval-v4.jsonl",
+    "sha256": "89d8e70c77b54f0214986d3775ff86c4c75f812bc73e376c7554fb1f09624488",
+    "records": 645
   },
   "standalone": [
     "route-0001"
   ],
   "sets": {
     "train": {
-      "records": 473,
-      "groups": 118,
+      "records": 553,
+      "groups": 138,
       "per_label": {
-        "BUY": 152,
-        "CONSULT": 124,
-        "KNOWLEDGE": 96,
-        "RECOMMEND": 101
+        "BUY": 172,
+        "CONSULT": 144,
+        "KNOWLEDGE": 116,
+        "RECOMMEND": 121
       },
-      "sha256": "d7585dce1ee5458e283518c9b411a9b18bd61029e17774c1c3a361315ec8e6eb"
+      "sha256": "bc7d37bf0d145ea60bf0d0debdc0f28293cd925e2fb308dcf405d35fac2602e6"
     },
     "val": {
       "records": 32,
@@ -194,7 +194,27 @@
     "route-0139": "CONSULT",
     "route-0140": "KNOWLEDGE",
     "route-0141": "CONSULT",
-    "route-0142": "KNOWLEDGE"
+    "route-0142": "KNOWLEDGE",
+    "route-0143": "MIXED",
+    "route-0144": "MIXED",
+    "route-0145": "MIXED",
+    "route-0146": "MIXED",
+    "route-0147": "MIXED",
+    "route-0148": "MIXED",
+    "route-0149": "MIXED",
+    "route-0150": "MIXED",
+    "route-0151": "MIXED",
+    "route-0152": "MIXED",
+    "route-0153": "MIXED",
+    "route-0154": "MIXED",
+    "route-0155": "MIXED",
+    "route-0156": "MIXED",
+    "route-0157": "MIXED",
+    "route-0158": "MIXED",
+    "route-0159": "MIXED",
+    "route-0160": "MIXED",
+    "route-0161": "MIXED",
+    "route-0162": "MIXED"
   },
   "holdout_groups": [
     "route-0007",

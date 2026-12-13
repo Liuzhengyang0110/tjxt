@@ -51,6 +51,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", help="评测集 jsonl（通常是 holdout）")
     parser.add_argument("--adapter", default=None, help="adapter 目录；不给就是 prompt-only 基线")
+    parser.add_argument("--prompt-version", default=None, choices=["route-v2", "route-v3"],
+                        help="题面版本；必须与该 adapter 训练时一致")
     parser.add_argument("--model", default=None,
                         help="模型目录；默认由 ROUTE_MODEL_DIR 或 models/ 解析")
     parser.add_argument("--out", help="输出目录")
@@ -251,6 +253,8 @@ def main() -> int:
     if args.compare:
         return compare(Path(args.compare[0]), Path(args.compare[1]))
 
+    if args.prompt_version:
+        schema.use_prompt(args.prompt_version)
     if not args.model:
         args.model = str(paths.model_dir())
 

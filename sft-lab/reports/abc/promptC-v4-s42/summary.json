@@ -1,0 +1,100 @@
+{
+  "model": "E:\\learning\\github\\tjxt\\sft-lab\\models\\Qwen2.5-0.5B-Instruct",
+  "adapter": "runs\\promptC-v4-s42\\adapter",
+  "data": "data\\eval\\validation-v3.jsonl",
+  "template_version": "route-v3",
+  "labels": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "max_new_tokens": 8,
+  "batch_size": 8,
+  "requests": 160,
+  "correct": 145,
+  "accuracy": 0.90625,
+  "accuracy_ci95": [
+    0.8511,
+    0.9424
+  ],
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "macro_f1": 0.9062564509070491,
+  "macro_f1_classes": [
+    "RECOMMEND",
+    "CONSULT",
+    "BUY",
+    "KNOWLEDGE"
+  ],
+  "per_class": {
+    "RECOMMEND": {
+      "support": 40,
+      "predicted": 44,
+      "tp": 39,
+      "precision": 0.8863636363636364,
+      "recall": 0.975,
+      "f1": 0.9285714285714285,
+      "recall_ci95": [
+        0.8712,
+        0.9956
+      ]
+    },
+    "CONSULT": {
+      "support": 40,
+      "predicted": 44,
+      "tp": 37,
+      "precision": 0.8409090909090909,
+      "recall": 0.925,
+      "f1": 0.8809523809523809,
+      "recall_ci95": [
+        0.8014,
+        0.9742
+      ]
+    },
+    "BUY": {
+      "support": 40,
+      "predicted": 39,
+      "tp": 36,
+      "precision": 0.9230769230769231,
+      "recall": 0.9,
+      "f1": 0.9113924050632911,
+      "recall_ci95": [
+        0.7695,
+        0.9604
+      ]
+    },
+    "KNOWLEDGE": {
+      "support": 40,
+      "predicted": 33,
+      "tp": 33,
+      "precision": 1.0,
+      "recall": 0.825,
+      "f1": 0.9041095890410958,
+      "recall_ci95": [
+        0.6805,
+        0.9125
+      ]
+    }
+  },
+  "confusion": {
+    "RECOMMEND": {
+      "RECOMMEND": 39,
+      "CONSULT": 1
+    },
+    "CONSULT": {
+      "CONSULT": 37,
+      "RECOMMEND": 3
+    },
+    "BUY": {
+      "BUY": 36,
+      "RECOMMEND": 2,
+      "CONSULT": 2
+    },
+    "KNOWLEDGE": {
+      "KNOWLEDGE": 33,
+      "BUY": 3,
+      "CONSULT": 4
+    }
+  }
+}

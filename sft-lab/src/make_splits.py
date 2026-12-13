@@ -105,11 +105,11 @@ def main() -> int:
     if bad:
         print(f"以下组的条数不是 4：{bad}")
         return 1
-    mixed = {group: {row["expectedAgent"] for row in rows} for group, rows in groups.items()
+    # 组内标签一致不是必须的：对照对（v4 起）就是同一场景、不同标签，
+    # 目的正是让模型学"哪个线索决定分类"。真正要守住的是"同组同进同出"。
+    mixed = {group: sorted({row["expectedAgent"] for row in rows}) for group, rows in groups.items()
              if len({row["expectedAgent"] for row in rows}) > 1}
-    if mixed:
-        print(f"以下组内标签不一致：{mixed}")
-        return 1
+    print(f"组内跨标签的组：{len(mixed)} 个" + (f"  例：{sorted(mixed)[:3]}" if mixed else ""))
 
     # ---- holdout：有 --freeze-from 就用冻结名单，否则按历史哈希规则复现
     frozen_holdout: set[str] = set()
@@ -227,7 +227,7 @@ def main() -> int:
             for name, rows in splits.items()
         },
         # 组 → 标签：下次冻结时用来校验"冻结集合的标签是否被改过"
-        "group_labels": {group: rows[0]["expectedAgent"] for group, rows in sorted(groups.items())},
+        "group_labels": {group: (rows[0]["expectedAgent"] if len({r["expectedAgent"] for r in rows}) == 1 else "MIXED") for group, rows in sorted(groups.items())},
         "holdout_groups": sorted(holdout_groups),
         "val_groups": sorted(val_groups),
     }
