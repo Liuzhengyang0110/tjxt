@@ -1,0 +1,55 @@
+# 评测报告 · LoRA
+
+- 模型：`E:\learning\github\tjxt\sft-lab\models\Qwen2.5-0.5B-Instruct`
+- adapter：`runs\seed-v3-s44\adapter`
+- 数据：`data\eval\validation-v3.jsonl`（160 条）
+- 模板版本：`route-v2`
+
+## 总体
+
+| 指标 | 值 |
+|---|---|
+| 主准确率 | **91.25%**（95% CI 85.85%–94.72%） |
+| 正确 / 请求 | 146 / 160 |
+| 协议无效输出 | 0 条（0.00%） |
+| 宏 F1 | 0.9124（覆盖 4 类：RECOMMEND, CONSULT, BUY, KNOWLEDGE） |
+
+## 分类别
+
+| 标签 | 样本数 | 预测数 | 精确率 | 召回率 | F1 | 召回 95% CI |
+|---|---:|---:|---:|---:|---:|---|
+| `RECOMMEND` | 40 | 36 | 0.972 | 0.875 | 0.921 | 0.74–0.95 |
+| `CONSULT` | 40 | 40 | 0.925 | 0.925 | 0.925 | 0.80–0.97 |
+| `BUY` | 40 | 45 | 0.867 | 0.975 | 0.918 | 0.87–1.00 |
+| `KNOWLEDGE` | 40 | 39 | 0.897 | 0.875 | 0.886 | 0.74–0.95 |
+
+## 混淆矩阵（行=人工标签，列=模型输出）
+
+| 真实 \ 预测 | `RECOMMEND` | `CONSULT` | `BUY` | `KNOWLEDGE` | `INVALID` |
+|---|---:|---:|---:|---:|---:|
+| `RECOMMEND` | 35 | 1 | 0 | 4 | 0 |
+| `CONSULT` | 1 | 37 | 2 | 0 | 0 |
+| `BUY` | 0 | 1 | 39 | 0 | 0 |
+| `KNOWLEDGE` | 0 | 1 | 4 | 35 | 0 |
+
+## 错例（最多 15 条）
+
+| id | 期望 | 模型原文 |
+|---|---|---|
+| `v2new-k-014` | KNOWLEDGE | 'CONSULT' |
+| `v2new-b-015` | BUY | 'CONSULT' |
+| `v2new-r-027` | RECOMMEND | 'CONSULT' |
+| `v2new-r-018` | RECOMMEND | 'KNOWLEDGE' |
+| `v2new-r-005` | RECOMMEND | 'KNOWLEDGE' |
+| `v2new-c-015` | CONSULT | 'RECOMMEND' |
+| `v2new-k-031` | KNOWLEDGE | 'BUY' |
+| `v2new-r-014` | RECOMMEND | 'KNOWLEDGE' |
+| `v2new-k-026` | KNOWLEDGE | 'BUY' |
+| `v2new-c-040` | CONSULT | 'BUY' |
+| `v2new-k-037` | KNOWLEDGE | 'BUY' |
+| `v2new-c-036` | CONSULT | 'BUY' |
+| `v2new-r-004` | RECOMMEND | 'KNOWLEDGE' |
+| `v2new-k-005` | KNOWLEDGE | 'BUY' |
+
+> 说明：60 条量级的集合里 1 条 = 1.67 个百分点，准确率差异小于 2 条时应视为噪声。
+> 协议无效（空输出、带解释、未知标签）在「主准确率」里按错误计，并单独列在混淆矩阵的 INVALID 列。

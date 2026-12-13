@@ -1,0 +1,9 @@
+{
+  "step": 120,
+  "tokens": 200236,
+  "train_sec": 26.5,
+  "elapsed_sec": 203.2,
+  "tokens_per_sec": 7550.8,
+  "peak_train_gib": 2.01,
+  "best": null
+}
